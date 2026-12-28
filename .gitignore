@@ -221,3 +221,10 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+.venv/
+data/
+*.pt
+
+# Local Serena editor and language-server state
+.serena/
