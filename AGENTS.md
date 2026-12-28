@@ -14,16 +14,31 @@
   1. **What** the statement does.
   2. **Why** it is needed.
   3. **When** it runs.
-- Put each comment on the same line as the code it explains, to the right of the code. Do not put comments on separate lines before or after the code, except for functions, methods, and classes (see below).
-  - Example: `epochs = 5  # What: stores 5 as epochs. Why: sets how many times to study the data. When: runs once, when Python reaches this line.`
-  - Keep each comment short, because it shares a line with the code.
-  - If one statement is spread over several lines, put a comment next to each of those lines.
+- Put each comment directly above the code it explains. Do not put comments to the right of the code.
+- Write What, Why, and When on three separate lines, in that order. Do not join them into one line.
+- Leave one blank line above each three-line comment, so the code does not look cluttered. Do not leave blank lines inside the comment, or between the comment and its code. A comment on the first line of a file needs no blank line above it.
+  - Example:
+
+    ```python
+    # What: stores 5 as epochs.
+    # Why: sets how many times to study the data.
+    # When: runs once, when Python reaches this line.
+    epochs = 5
+
+    # What: sets the best score to zero.
+    # Why: gives the first result something to beat.
+    # When: runs once, before training.
+    best = 0
+    ```
+
+  - Keep each comment short and easy to read.
+  - If one statement is spread over several lines, put a comment above each of those lines in the same way. A line with only a closing bracket needs no comment.
 - Comment every import too, using the same What, Why, and When format. Explain in simple words what the library or module is.
 - For every function, method, and class, put the explanation either in a comment directly above it or in a docstring (Python's version of a JSDoc comment: text inside triple quotes, directly below the `def` or `class` line).
   - For functions and methods, explain what it receives, what it does, what it returns, why it is needed, and when it runs.
   - For classes, explain what it represents, why it is needed, and when it is used.
-  - Code lines inside the function, method, or class still get their comments on the same line.
-- For loops, conditionals, and indentation blocks, explain when their contents run and why that block is necessary, in the comment next to the line that starts the block.
+  - Code lines inside the function, method, or class still get their comments above them, with one blank line above each comment.
+- For loops, conditionals, and indentation blocks, explain when their contents run and why that block is necessary, in the comment above the line that starts the block.
 - Preserve existing behavior unless the user clearly asks for a change.
 - Make small, complete changes and explain any important trade-off.
 
