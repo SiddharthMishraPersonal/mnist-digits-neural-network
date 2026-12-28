@@ -108,10 +108,25 @@ def prepare(path):
     # When: once, after resizing the digit.
     canvas = torch.zeros(1, 1, 28, 28)
 
-    # What: calculates row and column offsets that center the digit.
-    # Why: even blank borders around digits should place the digit near the middle.
+    # What: finds the average row of the ink, counting brighter pixels more.
+    # Why: this is the digit's up-and-down balance point.
     # When: immediately after creating the canvas.
-    top, left = (28 - h) // 2, (28 - w) // 2
+    row_center = (digit.sum(dim=1) * torch.arange(h)).sum() / digit.sum()
+
+    # What: finds the average column of the ink in the same way.
+    # Why: this is the digit's left-and-right balance point.
+    # When: immediately after finding row_center.
+    col_center = (digit.sum(dim=0) * torch.arange(w)).sum() / digit.sum()
+
+    # What: picks the top row that puts the balance point at row 14.
+    # Why: MNIST centers ink this way; min and max keep the digit on the canvas.
+    # When: after both balance points are found.
+    top = min(max(round(14 - row_center.item()), 0), 28 - h)
+
+    # What: picks the left column that puts the balance point at column 14.
+    # Why: centers the ink sideways without going off the canvas.
+    # When: immediately after finding top.
+    left = min(max(round(14 - col_center.item()), 0), 28 - w)
 
     # What: places the resized digit in the canvas center and normalizes its brightest pixel to 1.
     # Why: this matches the brightness range used by MNIST.
