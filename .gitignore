@@ -225,3 +225,6 @@ __marimo__/
 .venv/
 data/
 *.pt
+
+# Local Serena editor and language-server state
+.serena/
